@@ -7,3 +7,5 @@ resources:
   - ingress.yaml
   - pvc.yaml
   - service.yaml
+  - web-ui.yaml
+  - service-web.yaml
