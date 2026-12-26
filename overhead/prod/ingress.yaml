@@ -1,19 +1,17 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ollama-ingress
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+  name: open-webui-ingress
 spec:
   ingressClassName: traefik
   rules:
-    - host: ollama.local
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: ollama-service
-                port:
-                  number: 80
+  - host: chat.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: open-webui-service
+            port:
+              number: 80
